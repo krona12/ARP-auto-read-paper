@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Runtime workspaces and generated artifacts
+workspace*/
+hosted-images/
+logs/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.log
+
+# Local secrets and image hosting cache
+.env
+.image_hosting_cache.json
+**/manifest.local.json
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

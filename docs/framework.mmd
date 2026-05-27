@@ -1,0 +1,10 @@
+flowchart LR
+  A["Paper Intake<br/>sources + config"] --> B["Parse Paper<br/>PDF text + figures"]
+  B --> C["Read<br/>structured analysis"]
+  C --> D["Write<br/>WeChat Markdown"]
+  D --> E["Publish<br/>assets + hosted URLs"]
+  E --> F["QC Gate<br/>facts + images + style"]
+  F -.-> B
+  F -.-> C
+  F -.-> D
+

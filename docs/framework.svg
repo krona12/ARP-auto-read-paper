@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="390" viewBox="0 0 1120 390" role="img" aria-labelledby="title desc">
+  <title id="title">ARP Auto Read Paper Framework</title>
+  <desc id="desc">A compact pipeline diagram showing paper intake, paper parsing, structured reading, article writing, publishing, and a quality-control feedback loop.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#1F2937" />
+    </marker>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2563EB" />
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#111827" flood-opacity="0.10" />
+    </filter>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .title { fill: #111827; font: 700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      .subtitle { fill: #4B5563; font: 400 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      .node { stroke-width: 1.4; filter: url(#shadow); }
+      .node-title { fill: #111827; font: 700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      .node-sub { fill: #4B5563; font: 400 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      .step { fill: #FFFFFF; font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      .arrow { stroke: #1F2937; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .feedback { stroke: #2563EB; stroke-width: 2.1; fill: none; stroke-dasharray: 7 7; marker-end: url(#arrow-blue); }
+      .qc-title { fill: #0F172A; font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      .qc-sub { fill: #334155; font: 400 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1120" height="390" rx="28" />
+  <text class="title" x="56" y="55">ARP Auto Read Paper Framework</text>
+  <text class="subtitle" x="56" y="82">One pipeline: collect papers, understand content, write the article, publish images, then close the QC loop.</text>
+
+  <g transform="translate(54 126)">
+    <rect class="node" width="165" height="112" rx="18" fill="#EFF6FF" stroke="#93C5FD" />
+    <circle cx="28" cy="28" r="16" fill="#2563EB" />
+    <text class="step" x="23" y="32">1</text>
+    <text class="node-title" x="24" y="63">Paper Intake</text>
+    <text class="node-sub" x="24" y="87">sources + config</text>
+    <text class="node-sub" x="24" y="106">arXiv / OR / CVF / PDF</text>
+  </g>
+
+  <path class="arrow" d="M235 182 H285" />
+
+  <g transform="translate(300 126)">
+    <rect class="node" width="165" height="112" rx="18" fill="#F0FDF4" stroke="#86EFAC" />
+    <circle cx="28" cy="28" r="16" fill="#16A34A" />
+    <text class="step" x="23" y="32">2</text>
+    <text class="node-title" x="24" y="63">Parse Paper</text>
+    <text class="node-sub" x="24" y="87">PDF text + sections</text>
+    <text class="node-sub" x="24" y="106">figures + tables</text>
+  </g>
+
+  <path class="arrow" d="M481 182 H531" />
+
+  <g transform="translate(546 126)">
+    <rect class="node" width="165" height="112" rx="18" fill="#FFF7ED" stroke="#FDBA74" />
+    <circle cx="28" cy="28" r="16" fill="#EA580C" />
+    <text class="step" x="23" y="32">3</text>
+    <text class="node-title" x="24" y="63">Read</text>
+    <text class="node-sub" x="24" y="87">structured analysis</text>
+    <text class="node-sub" x="24" y="106">method + evidence</text>
+  </g>
+
+  <path class="arrow" d="M727 182 H777" />
+
+  <g transform="translate(792 126)">
+    <rect class="node" width="165" height="112" rx="18" fill="#FAF5FF" stroke="#D8B4FE" />
+    <circle cx="28" cy="28" r="16" fill="#9333EA" />
+    <text class="step" x="23" y="32">4</text>
+    <text class="node-title" x="24" y="63">Write</text>
+    <text class="node-sub" x="24" y="87">WeChat Markdown</text>
+    <text class="node-sub" x="24" y="106">style + local assets</text>
+  </g>
+
+  <path class="arrow" d="M973 182 H1014" />
+
+  <g transform="translate(970 126)">
+    <rect class="node" width="110" height="112" rx="18" fill="#FEFCE8" stroke="#FDE047" />
+    <circle cx="28" cy="28" r="16" fill="#CA8A04" />
+    <text class="step" x="23" y="32">5</text>
+    <text class="node-title" x="24" y="63">Publish</text>
+    <text class="node-sub" x="24" y="87">assets</text>
+    <text class="node-sub" x="24" y="106">PicGo URLs</text>
+  </g>
+
+  <g transform="translate(365 285)">
+    <rect width="390" height="64" rx="18" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.5" />
+    <text class="qc-title" x="28" y="28">QC Gate</text>
+    <text class="qc-sub" x="112" y="28">facts, figure crops, hosted URLs, tone, length</text>
+    <text class="qc-sub" x="28" y="50">Failures go back to extraction, prompts, or article writing.</text>
+  </g>
+
+  <path class="arrow" d="M1025 238 C1025 302 830 317 762 317" />
+  <path class="feedback" d="M365 317 C275 317 185 284 160 242" />
+  <path class="feedback" d="M560 285 C560 262 594 247 625 239" />
+  <path class="feedback" d="M725 285 C790 268 847 254 874 239" />
+</svg>

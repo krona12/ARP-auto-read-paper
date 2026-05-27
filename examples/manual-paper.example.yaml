@@ -1,0 +1,46 @@
+# Minimal config for one manually selected paper.
+# Replace the paper metadata and PDF URL before running.
+
+workspace:
+  root: workspace
+
+sources:
+  manual:
+    enabled: true
+    papers:
+      - id: example-paper
+        title: "Paper Title"
+        authors:
+          - "Author One"
+          - "Author Two"
+        venue: "Conference Year"
+        published: "2026"
+        source: "manual"
+        tags:
+          - "your-topic"
+        pdf_url: "https://example.com/paper.pdf"
+        html_url: "https://example.com/paper"
+        code_url: ""
+  arxiv:
+    enabled: false
+  openreview:
+    enabled: false
+  cvf:
+    enabled: false
+
+reader:
+  provider: codex_cli
+  codex_command: codex
+  timeout_sec: 1800
+  max_text_chars: 110000
+
+article:
+  language: zh-CN
+  title_prefix: "论文解读"
+  style_profile: wechat_research_typeset_pro
+  length_profile: standard
+  max_figures: 6
+
+image_hosting:
+  enabled: false
+

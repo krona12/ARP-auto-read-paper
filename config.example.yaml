@@ -1,0 +1,98 @@
+# 论文自动解读系统配置样例
+# 复制一份改名为 config.yaml，再按自己的研究方向修改。
+
+workspace:
+  root: workspace
+
+scope:
+  max_papers: 2
+  # 留空表示不加日期过滤。示例：2026-01-01
+  date_from: "2026-01-01"
+  # 任意命中一个即可，适合扩大抓取范围。
+  keywords_any:
+    - "vision-language navigation"
+    - "embodied navigation"
+    - "robotics"
+    - "multimodal"
+  # 每篇候选都应该命中的词，适合收窄范围。
+  keywords_all: []
+  categories:
+    - cs.CV
+    - cs.RO
+    - cs.AI
+    - cs.LG
+
+sources:
+  manual:
+    enabled: false
+    papers: []
+
+  arxiv:
+    enabled: true
+    # 如果 query 非空，会覆盖 scope 自动拼接的查询。
+    # 示例：cat:cs.RO AND all:"vision-language navigation"
+    query: ""
+    sort_by: submittedDate
+    sort_order: descending
+
+  openreview:
+    enabled: false
+    # 顶会 accepted papers 通常可以从 OpenReview venue id 拉取。
+    # 不同年份/会议 venue id 可能不同，建议先在 OpenReview 页面确认。
+    venue_ids:
+      - ICLR.cc/2026/Conference
+      - NeurIPS.cc/2025/Conference
+
+  cvf:
+    enabled: false
+    # CVF Open Access 页面。也可以写成对象并手动指定 url。
+    proceedings:
+      - CVPR2025
+      # - name: ICCV2025
+      #   url: https://openaccess.thecvf.com/ICCV2025?day=all
+
+pdf:
+  max_pages: 80
+  max_figures: 6
+  figure_crop_height_ratio: 0.55
+  figure_quality:
+    enabled: true
+
+reader:
+  # codex_cli: 调用本机 codex exec
+  # dry_run: 不调用模型，只检查抓取/PDF/渲染链路
+  provider: codex_cli
+  codex_command: codex
+  model: ""
+  profile: ""
+  timeout_sec: 1800
+  max_text_chars: 110000
+  attach_figures_to_codex: false
+  # 如果你配置了 Codex OSS/local provider，可以打开：
+  oss: false
+  local_provider: ""
+
+article:
+  language: zh-CN
+  title_prefix: 论文解读
+  max_figures: 5
+  style_profile: wechat_academic_digest
+  assets_dir_suffix: .assets
+  # short / standard / long / deep。standard 严格参考样例公众号文章：约 2600-3600 中文字符、4-6 张图。
+  length_profile: standard
+
+image_hosting:
+  enabled: false
+  provider: picgo
+  picgo_command: npx
+  picgo_args:
+    - picgo
+  config_path: "%APPDATA%\\picgo\\data.json"
+  timeout_sec: 300
+  stage_with_unique_names: true
+  staging_dir: hosted-images
+  cache_path: .image_hosting_cache.json
+  url_rewrite:
+    enabled: false
+    from_prefix: "https://old-bucket.example.com"
+    to_prefix: "https://img.example.com"

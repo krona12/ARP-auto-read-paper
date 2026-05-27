@@ -1,0 +1,20 @@
+[project]
+name = "arp-auto-read-paper"
+version = "0.1.0"
+description = "Fetch research papers, read them with local Codex or another LLM, extract figures, and render WeChat-style Markdown articles."
+requires-python = ">=3.10"
+dependencies = [
+  "beautifulsoup4>=4.12",
+  "pillow>=10.0",
+  "pymupdf>=1.24",
+  "pyyaml>=6.0",
+  "requests>=2.31",
+]
+
+[project.scripts]
+arp = "paper_article_system.cli:main"
+paper-article = "paper_article_system.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

@@ -1,0 +1,20 @@
+# Optional image hosting block.
+# Copy this block into your main config and replace the placeholder domains.
+# Do not commit your real PicGo config, tokens, bucket names, or private domains.
+
+image_hosting:
+  enabled: true
+  provider: picgo
+  picgo_command: npx
+  picgo_args:
+    - picgo
+  config_path: "%APPDATA%\\picgo\\data.json"
+  timeout_sec: 300
+  stage_with_unique_names: true
+  staging_dir: hosted-images
+  cache_path: .image_hosting_cache.json
+  url_rewrite:
+    enabled: true
+    from_prefix: "https://old-bucket.example.com"
+    to_prefix: "https://img.example.com"
+
